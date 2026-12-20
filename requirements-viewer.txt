@@ -1,0 +1,4 @@
+# Optional: only the OpenGL viewer (scripts/world_viewer.py) needs these.
+# The generator itself and the Tk fallback viewer use the standard library only.
+pyglet>=2.1
+numpy>=1.20

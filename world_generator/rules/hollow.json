@@ -1,0 +1,194 @@
+{
+  "format": "world-generator-rules/2",
+  "name": "hollow",
+  "description": "A nearly flat crust over three stacked cavern layers separated by stone shelves, ending in a porous abyss flooded with magma. Underground lakes above, lava pools below, mercury pockets in the shelves.",
+  "dimensions": {
+    "x": 48,
+    "y": 60,
+    "z": 48
+  },
+  "terrain": {
+    "generator": "noise",
+    "base_height": 52,
+    "amplitude": 3,
+    "scale": 12,
+    "octaves": 2
+  },
+  "caves": {
+    "scale": 8,
+    "octaves": 3,
+    "persistence": 0.6,
+    "char": "."
+  },
+  "depth_types": [
+    {
+      "name": "crust",
+      "char": "^",
+      "color": "#5c9e47",
+      "depth": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "shell",
+      "char": "#",
+      "color": "#8c8c8c",
+      "depth": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "cavern_1",
+      "char": "%",
+      "color": "#7a7088",
+      "depth": [
+        4,
+        14
+      ],
+      "cave_density": 0.5
+    },
+    {
+      "name": "shelf_1",
+      "char": "H",
+      "color": "#7a7a82",
+      "depth": [
+        15,
+        18
+      ]
+    },
+    {
+      "name": "cavern_2",
+      "char": "x",
+      "color": "#655c78",
+      "depth": [
+        19,
+        30
+      ],
+      "cave_density": 0.55
+    },
+    {
+      "name": "shelf_2",
+      "char": "=",
+      "color": "#6a6a72",
+      "depth": [
+        31,
+        35
+      ]
+    },
+    {
+      "name": "cavern_3",
+      "char": "&",
+      "color": "#4f4868",
+      "depth": [
+        36,
+        44
+      ],
+      "cave_density": 0.6
+    },
+    {
+      "name": "abyss",
+      "char": "@",
+      "color": "#35303f",
+      "depth": [
+        45,
+        null
+      ],
+      "cave_density": 0.3
+    }
+  ],
+  "liquids": [
+    {
+      "name": "water",
+      "char": "~",
+      "color": "#3b7dd8",
+      "placement": "pools",
+      "depth_types": [
+        "cavern_1"
+      ],
+      "chance": 0.03,
+      "size": 50,
+      "height": 2
+    },
+    {
+      "name": "lava",
+      "char": "L",
+      "color": "#ff5a1f",
+      "placement": "pools",
+      "depth_types": [
+        "cavern_3"
+      ],
+      "chance": 0.03,
+      "size": 40,
+      "height": 1
+    },
+    {
+      "name": "magma",
+      "char": "M",
+      "color": "#d93a00",
+      "placement": "flood",
+      "level": 3
+    },
+    {
+      "name": "mercury",
+      "char": "q",
+      "color": "#c0c0d0",
+      "placement": "pockets",
+      "depth_types": [
+        "shelf_1",
+        "shelf_2"
+      ],
+      "chance": 0.004,
+      "size": 12
+    }
+  ],
+  "ores": [
+    {
+      "name": "crystal",
+      "char": "*",
+      "color": "#e0b0ff",
+      "depth_types": [
+        "cavern_1",
+        "cavern_2",
+        "cavern_3"
+      ],
+      "chance": 0.01,
+      "vein_size": 3
+    },
+    {
+      "name": "glowstone",
+      "char": "l",
+      "color": "#ffe066",
+      "depth_types": [
+        "cavern_2",
+        "cavern_3",
+        "abyss"
+      ],
+      "chance": 0.006,
+      "vein_size": 4
+    },
+    {
+      "name": "iron",
+      "char": "i",
+      "color": "#b07050",
+      "depth_types": [
+        "shell",
+        "shelf_1",
+        "shelf_2"
+      ],
+      "chance": 0.015,
+      "vein_size": 3
+    },
+    {
+      "name": "obsidian",
+      "char": "b",
+      "color": "#3d1a5a",
+      "depth_types": [
+        "abyss"
+      ],
+      "chance": 0.008,
+      "vein_size": 6
+    }
+  ]
+}

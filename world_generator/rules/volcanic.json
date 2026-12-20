@@ -1,0 +1,130 @@
+{
+  "format": "world-generator-rules/2",
+  "name": "volcanic",
+  "description": "Ash and cinder over basalt; lowlands drowned in a lava sea, magma chambers below, and sulphur, obsidian and gold in the rock. Shows a non-water sea.",
+  "dimensions": {
+    "x": 64,
+    "y": 56,
+    "z": 48
+  },
+  "terrain": {
+    "generator": "noise",
+    "base_height": 30,
+    "amplitude": 16,
+    "scale": 16,
+    "octaves": 4,
+    "persistence": 0.5,
+    "lacunarity": 2.0
+  },
+  "caves": {
+    "scale": 8,
+    "octaves": 2,
+    "persistence": 0.5,
+    "char": "."
+  },
+  "depth_types": [
+    {
+      "name": "ash",
+      "char": "^",
+      "color": "#9a9a9a",
+      "depth": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "cinder",
+      "char": ":",
+      "color": "#6f5a52",
+      "depth": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "basalt",
+      "char": "#",
+      "color": "#4f4f55",
+      "depth": [
+        4,
+        14
+      ],
+      "cave_density": 0.1
+    },
+    {
+      "name": "magma_chambers",
+      "char": "%",
+      "color": "#5a4a4a",
+      "depth": [
+        15,
+        28
+      ],
+      "cave_density": 0.4
+    },
+    {
+      "name": "mantle",
+      "char": "@",
+      "color": "#3a3236",
+      "depth": [
+        29,
+        null
+      ],
+      "cave_density": 0.05
+    }
+  ],
+  "liquids": [
+    {
+      "name": "lava",
+      "char": "L",
+      "color": "#ff5a1f",
+      "placement": "sea",
+      "level": 20
+    },
+    {
+      "name": "magma",
+      "char": "M",
+      "color": "#d93a00",
+      "placement": "pools",
+      "depth_types": [
+        "magma_chambers",
+        "mantle"
+      ],
+      "chance": 0.04,
+      "size": 60,
+      "height": 2
+    }
+  ],
+  "ores": [
+    {
+      "name": "sulphur",
+      "char": "s",
+      "color": "#e6e600",
+      "depth_types": [
+        "basalt"
+      ],
+      "chance": 0.02,
+      "vein_size": 3
+    },
+    {
+      "name": "obsidian",
+      "char": "b",
+      "color": "#3d1a5a",
+      "depth_types": [
+        "basalt",
+        "magma_chambers"
+      ],
+      "chance": 0.01,
+      "vein_size": 4
+    },
+    {
+      "name": "gold",
+      "char": "g",
+      "color": "#ffd700",
+      "depth_types": [
+        "mantle"
+      ],
+      "chance": 0.005,
+      "vein_size": 2
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+ "format": "world-generator-structure/1",
+ "name": "monolith",
+ "description": "A single pillar of obsidian blocks.",
+ "size": [
+  1,
+  5,
+  1
+ ],
+ "anchor": [
+  0,
+  0,
+  0
+ ],
+ "palette": [
+  {
+   "kind": "depth",
+   "name": "obsidian_block",
+   "char": "O",
+   "color": "#2a1040"
+  }
+ ],
+ "cells": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   2,
+   0,
+   0
+  ],
+  [
+   0,
+   3,
+   0,
+   0
+  ],
+  [
+   0,
+   4,
+   0,
+   0
+  ]
+ ]
+}

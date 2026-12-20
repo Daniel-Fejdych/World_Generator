@@ -1,0 +1,192 @@
+{
+  "format": "world-generator-rules/2",
+  "name": "mountains",
+  "description": "Tall, rough peaks with two separate cavern layers ('layers of caverns'): mountain lakes in the upper one, lava pools in the lower one, and rare precious ores deep down. The largest built-in world. Watchtowers stand on the slopes.",
+  "dimensions": {
+    "x": 96,
+    "y": 72,
+    "z": 64
+  },
+  "terrain": {
+    "generator": "noise",
+    "base_height": 40,
+    "amplitude": 22,
+    "scale": 28,
+    "octaves": 5,
+    "persistence": 0.55,
+    "lacunarity": 2.0
+  },
+  "caves": {
+    "scale": 9,
+    "octaves": 3,
+    "persistence": 0.5,
+    "char": "."
+  },
+  "depth_types": [
+    {
+      "name": "peak",
+      "char": "^",
+      "color": "#e8e8ec",
+      "depth": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "scree",
+      "char": ":",
+      "color": "#a89f91",
+      "depth": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "rock",
+      "char": "#",
+      "color": "#8c8c8c",
+      "depth": [
+        3,
+        12
+      ],
+      "cave_density": 0.05
+    },
+    {
+      "name": "upper_caverns",
+      "char": "%",
+      "color": "#6b6b78",
+      "depth": [
+        13,
+        22
+      ],
+      "cave_density": 0.4
+    },
+    {
+      "name": "stone",
+      "char": "H",
+      "color": "#7a7a82",
+      "depth": [
+        23,
+        30
+      ],
+      "cave_density": 0.03
+    },
+    {
+      "name": "lower_caverns",
+      "char": "x",
+      "color": "#5a5565",
+      "depth": [
+        31,
+        42
+      ],
+      "cave_density": 0.45
+    },
+    {
+      "name": "deep_rock",
+      "char": "@",
+      "color": "#45454e",
+      "depth": [
+        43,
+        null
+      ],
+      "cave_density": 0.05
+    },
+    {
+      "name": "stone_bricks",
+      "char": "B",
+      "color": "#7a7a7a",
+      "structure_only": true
+    }
+  ],
+  "liquids": [
+    {
+      "name": "water",
+      "char": "~",
+      "color": "#3b7dd8",
+      "placement": "pools",
+      "depth_types": [
+        "upper_caverns"
+      ],
+      "chance": 0.03,
+      "size": 60,
+      "height": 2
+    },
+    {
+      "name": "lava",
+      "char": "L",
+      "color": "#ff5a1f",
+      "placement": "pools",
+      "depth_types": [
+        "lower_caverns",
+        "deep_rock"
+      ],
+      "chance": 0.03,
+      "size": 40,
+      "height": 1
+    }
+  ],
+  "ores": [
+    {
+      "name": "coal",
+      "char": "c",
+      "color": "#2a2a2a",
+      "depth_types": [
+        "rock",
+        "upper_caverns"
+      ],
+      "chance": 0.018,
+      "vein_size": 5
+    },
+    {
+      "name": "iron",
+      "char": "i",
+      "color": "#b07050",
+      "depth_types": [
+        "rock",
+        "upper_caverns",
+        "stone"
+      ],
+      "chance": 0.012,
+      "vein_size": 3
+    },
+    {
+      "name": "silver",
+      "char": "s",
+      "color": "#e6e6e6",
+      "depth_types": [
+        "stone",
+        "lower_caverns"
+      ],
+      "chance": 0.006,
+      "vein_size": 2
+    },
+    {
+      "name": "mithril",
+      "char": "m",
+      "color": "#7fffd4",
+      "depth_types": [
+        "lower_caverns",
+        "deep_rock"
+      ],
+      "chance": 0.003,
+      "vein_size": 2,
+      "depth": [
+        38,
+        null
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "name": "watchtower",
+      "char": "T",
+      "color": "#c0c0c8",
+      "file": "watchtower",
+      "placement": "surface",
+      "count": 2,
+      "max_slope": 4,
+      "sink": 1,
+      "min_spacing": 20
+    }
+  ]
+}

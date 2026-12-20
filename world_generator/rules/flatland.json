@@ -1,0 +1,116 @@
+{
+  "format": "world-generator-rules/2",
+  "name": "flatland",
+  "description": "A small, perfectly flat world with thin layers and no caves, but encased oil fields and aquifers. Fast; good for testing and for seeing the layer structure clearly. Three obsidian monoliths.",
+  "dimensions": {
+    "x": 32,
+    "y": 24,
+    "z": 32
+  },
+  "terrain": {
+    "generator": "flat",
+    "base_height": 16
+  },
+  "depth_types": [
+    {
+      "name": "surface",
+      "char": "^",
+      "color": "#5c9e47",
+      "depth": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "topsoil",
+      "char": ":",
+      "color": "#8a6a45",
+      "depth": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "clay",
+      "char": "=",
+      "color": "#b0714f",
+      "depth": [
+        3,
+        6
+      ]
+    },
+    {
+      "name": "bedrock",
+      "char": "#",
+      "color": "#5a5a60",
+      "depth": [
+        7,
+        null
+      ]
+    },
+    {
+      "name": "obsidian_block",
+      "char": "O",
+      "color": "#2a1040",
+      "structure_only": true
+    }
+  ],
+  "liquids": [
+    {
+      "name": "oil",
+      "char": "o",
+      "color": "#141414",
+      "placement": "pockets",
+      "depth_types": [
+        "clay"
+      ],
+      "chance": 0.004,
+      "size": 25
+    },
+    {
+      "name": "water",
+      "char": "~",
+      "color": "#3b7dd8",
+      "placement": "pockets",
+      "depth_types": [
+        "bedrock"
+      ],
+      "chance": 0.002,
+      "size": 40
+    }
+  ],
+  "ores": [
+    {
+      "name": "coal",
+      "char": "c",
+      "color": "#2a2a2a",
+      "depth_types": [
+        "clay"
+      ],
+      "chance": 0.03,
+      "vein_size": 3
+    },
+    {
+      "name": "copper",
+      "char": "u",
+      "color": "#c87533",
+      "depth_types": [
+        "bedrock"
+      ],
+      "chance": 0.01,
+      "vein_size": 2
+    }
+  ],
+  "structures": [
+    {
+      "name": "monolith",
+      "char": "M",
+      "color": "#5a3080",
+      "file": "monolith",
+      "placement": "surface",
+      "count": 3,
+      "min_spacing": 6,
+      "rotate": false
+    }
+  ]
+}
